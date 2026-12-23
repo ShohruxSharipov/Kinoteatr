@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Movies</title>
+</head>
+<body>
+<h1 th:text="'Afisha'"></h1>
+
+<form action="movies">
+    <label>
+        <input type="text" name="genre">
+    </label>
+<!--    <label for="korsatish" th:text="Korsatish"></label>-->
+    <input type="submit" id="korsatish" th:text="'Korsatish'">
+</form>
+<div class="table-card">
+    <table border="1">
+        <thead>
+        <tr>
+            <th th:text="'id'">ID</th>
+            <th th:text="'title'">Receipt</th>
+            <th th:text="'genre'">Student</th>
+            <th th:text="'age limit'">Amount</th>
+            <th th:text="'duration'">Type</th>
+            <th th:text="'poster'">Type</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="movie : ${movies}">
+            <td th:text="${movie.getId()}"></td>
+            <td th:text="${movie.getTitle()}"></td>
+            <td th:text="${movie.getGenre()}"></td>
+            <td th:text="${movie.getAgeLimit()}"></td>
+            <td th:text="${movie.getDurationMinutes()}"></td>
+            <td th:text="${movie.getPoster()}"></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
