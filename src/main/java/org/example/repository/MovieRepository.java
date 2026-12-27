@@ -2,6 +2,7 @@ package org.example.repository;
 
 import javassist.NotFoundException;
 import org.example.entity.Movie;
+import org.example.exception.MovieNotFoundException;
 import org.springframework.dao.DataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
@@ -43,7 +44,7 @@ public class MovieRepository {
         try {
             return template.queryForObject(sql, movieRowMapper, id);
         } catch (Exception e) {
-            throw new RuntimeException("Movie not found");
+            throw new MovieNotFoundException("Movie not found");
         }
     }
 

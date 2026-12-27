@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${movie.getTitle()}">View</title>
+    <style>
+        :root {
+            --bg: #0b0d13;
+            --surface: #141824;
+            --border: #242b3d;
+            --text: #f3f4f6;
+            --muted: #9ca3af;
+            --accent: #f59e0b;
+            --accent-hover: #fbbf24;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 32px 20px 60px;
+        }
+        .container { max-width: 1020px; margin: 0 auto; }
+        .back-link {
+            display: inline-block;
+            color: var(--muted);
+            text-decoration: none;
+            margin-bottom: 24px;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+        .back-link:hover { color: var(--accent); }
+        .hero-card {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 32px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 24px;
+            margin-bottom: 36px;
+        }
+        .poster {
+            width: 100%;
+            aspect-ratio: 2 / 3;
+            object-fit: cover;
+            border-radius: 12px;
+            background: #1c2233;
+        }
+        .details { display: flex; flex-direction: column; justify-content: center; gap: 18px; }
+        h1 { font-size: 2.1rem; font-weight: 700; line-height: 1.2; }
+        .meta-list {
+            list-style: none;
+            display: grid;
+            gap: 12px;
+        }
+        .meta-list li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #0f131d;
+            border: 1px solid var(--border);
+            padding: 12px 16px;
+            border-radius: 10px;
+            color: #e5e7eb;
+            font-size: 0.96rem;
+        }
+        .meta-label { color: var(--muted); min-width: 130px; }
+        .section-title {
+            font-size: 1.35rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        .table-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            min-width: 600px;
+        }
+        thead { background: #10141f; }
+        th, td { padding: 16px 20px; border-bottom: 1px solid var(--border); }
+        th {
+            color: var(--muted);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            font-weight: 600;
+        }
+        tbody tr:last-child td { border-bottom: none; }
+        tbody tr:hover { background: #191e2e; }
+        .price { color: var(--accent); font-weight: 600; }
+        .btn-buy {
+            display: inline-block;
+            background: var(--accent);
+            color: #0b0d13;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.88rem;
+            transition: background 0.2s;
+        }
+        .btn-buy:hover { background: var(--accent-hover); }
+        @media (max-width: 720px) {
+            .hero-card { grid-template-columns: 1fr; }
+            .poster { max-width: 240px; margin: 0 auto; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <a class="back-link" th:href="@{/movies}">&larr; Afishaga qaytish</a>
+
+    <div class="hero-card">
+        <img class="poster"
+             th:src="@{/movies/uploads/{file}(file=${movie.getPoster()})}"
+             th:alt="${movie.getPoster()}">
+        <div class="details">
+            <h1 th:text="${movie.getTitle()}">Film nomi</h1>
+            <ul class="meta-list">
+                <li>
+                    <span class="meta-label">Janr</span>
+                    <span th:text="${movie.getGenre()}"></span>
+                </li>
+                <li>
+                    <span class="meta-label">Davomiylik</span>
+                    <span th:text="${movie.getDurationMinutes()} + ' daqiqa'"></span>
+                </li>
+                <li>
+                    <span class="meta-label">Yosh chegarasi</span>
+                    <span th:text="'+' + ${movie.getAgeLimit()}"></span>
+                </li>
+                <li>
+                    <span class="meta-label">Posteri</span>
+                    <span th:text="${movie.getPoster()}"></span>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <h2 class="section-title">Yaqinlashib kelayotgan seanslar</h2>
+    <div class="table-card">
+        <table>
+            <thead>
+            <tr>
+                <th th:text="'Vaqti'">Vaqti</th>
+                <th th:text="'Zal'">Zal</th>
+                <th th:text="'Narxi'">Narxi</th>
+                <th th:text="'Bosh joylar'">Bosh joylar</th>
+                <th th:text="'Actions'">Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="seance : ${upcoming}">
+                <td th:text="${seance.startTime}"></td>
+                <td th:text="${seance.hall}"></td>
+                <td class="price" th:text="${seance.price} + ' so\'m'"></td>
+                <td th:text="${seance.totalSeats}"></td>
+                <td>
+                    <a class="btn-buy" th:href="@{/seances/{id}(id=${seance.id})}">Chipta olish</a>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(upcoming)}">
+                <td colspan="5" style="text-align: center; color: #9ca3af; padding: 32px;">
+                    Yaqin seanslar mavjud emas.
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

@@ -38,8 +38,13 @@ public class SeanceRepository {
     }
 
     public List<Seance> getAll() {
-        String sql = "select * from seances";
+        String sql = "select * from seances order by start_time";
 
         return template.query(sql, seanceRowMapper);
+    }
+
+    public List<Seance> getUpcomingSeances(Integer movie_id) {
+        String sql = "select * from seances where movie_id = ? order by start_time";
+        return template.query(sql,seanceRowMapper,movie_id);
     }
 }

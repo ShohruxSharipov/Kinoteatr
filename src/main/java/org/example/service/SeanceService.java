@@ -34,4 +34,8 @@ public class SeanceService {
     public Seance getById(Integer id) {
         return repository.getById(id);
     }
+
+    public List<Seance> getUpcomingSeances(Integer id) {
+        return repository.getUpcomingSeances(id);
+    }
 }
