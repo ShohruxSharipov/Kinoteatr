@@ -49,8 +49,8 @@ public class MovieRepository {
     }
 
     public List<Movie> findByGenre(String genre) {
-        String sql = "select * from movies where genre = ?";
+        String sql = "select * from movies where genre ilike ?";
 
-        return template.query(sql, movieRowMapper, genre);
+        return template.query(sql, movieRowMapper, "%" + genre + "%");
     }
 }

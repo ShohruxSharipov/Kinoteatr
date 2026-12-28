@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:with="code=${status != null ? status : 500}"
+           th:text="${code} + ' — ' + (${code == 404 ? 'Topilmadi' : (code == 403 ? 'Ruxsat etilmagan' : (code == 400 ? 'Noto‘g‘ri so‘rov' : 'Xatolik'))})">
+        Xatolik
+    </title>
+    <style>
+        :root {
+            --bg: #0b0d13;
+            --surface: #141824;
+            --border: #242b3d;
+            --text: #f3f4f6;
+            --muted: #9ca3af;
+            --accent: #f59e0b;
+            --accent-hover: #fbbf24;
+        }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .card {
+            width: 100%;
+            max-width: 440px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 36px 30px;
+            text-align: center;
+        }
+        .code {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--accent);
+            line-height: 1;
+            margin-bottom: 12px;
+        }
+        h1 { font-size: 1.35rem; margin-bottom: 10px; }
+        p { color: var(--muted); font-size: 0.95rem; margin-bottom: 24px; }
+        .btn {
+            display: inline-block;
+            background: var(--accent);
+            color: #0b0d13;
+            text-decoration: none;
+            padding: 11px 20px;
+            border-radius: 10px;
+            font-weight: 700;
+        }
+        .btn:hover { background: var(--accent-hover); }
+    </style>
+</head>
+<body>
+<div class="card" th:with="code=${status != null ? status : 500}">
+    <div class="code" th:text="${code}">500</div>
+
+    <h1 th:text="${title != null ? title : (code == 404 ? 'Sahifa topilmadi' : (code == 403 ? 'Kirish taqiqlangan' : (code == 400 ? 'Noto‘g‘ri so‘rov' : 'Serverda xatolik yuz berdi')))}">
+        Serverda xatolik yuz berdi
+    </h1>
+
+    <p th:text="${message != null ? message : (code == 404 ? 'Bunday manzil mavjud emas.' : (code == 403 ? 'Ushbu sahifani ko‘rish uchun huquqingiz yetarli emas.' : (code == 400 ? 'So‘rov ma’lumotlari noto‘g‘ri yuborilgan.' : 'Kutilmagan xatolik yuz berdi. Iltimos, keyinroq qayta urinib ko‘ring.')))}">
+        Kutilmagan xatolik yuz berdi. Iltimos, keyinroq qayta urinib ko‘ring.
+    </p>
+
+    <a class="btn" th:href="@{/movies}">Afishaga qaytish</a>
+</div>
+</body>
+</html>

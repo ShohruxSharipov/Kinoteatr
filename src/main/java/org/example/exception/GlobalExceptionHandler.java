@@ -21,13 +21,29 @@ public class GlobalExceptionHandler {
         response.sendRedirect("/login");
     }
 
-    @ExceptionHandler({NoHandlerFoundException.class, NoResourceFoundException.class}) // or ResponseStatusException / NoResourceFoundException
-    public String handleNotFound(ServletException ex,
+    @ExceptionHandler({NoHandlerFoundException.class, NoResourceFoundException.class})
+    public String handleNoEndpoint(ServletException ex,
                                  HttpServletResponse response,
                                  Model model) {
         response.setStatus(HttpStatus.NOT_FOUND.value());
         model.addAttribute("message", ex.getMessage());
-        model.addAttribute("path", null); // optional
+        model.addAttribute("path", null);
         return "404";
+    }
+
+    @ExceptionHandler({MovieNotFoundException.class, TicketNotFoundException.class})
+    public String handleNotFound(RuntimeException ex,
+                                 HttpServletResponse response,
+                                 Model model) {
+        response.setStatus(HttpStatus.NOT_FOUND.value());
+        model.addAttribute("message", ex.getMessage());
+        model.addAttribute("path", null);
+        return "404";
+    }
+
+    @ExceptionHandler(Exception.class)
+    public String handleException(Exception exception, Model model) {
+        model.addAttribute("message", exception.getMessage());
+        return "Error";
     }
 }
